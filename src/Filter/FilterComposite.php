@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Laminas\Hydrator\Filter;
 
 use ArrayObject;
-use Closure;
 use Laminas\Hydrator\Exception\InvalidArgumentException;
 
 use function array_walk;
@@ -20,14 +19,14 @@ final class FilterComposite implements FilterInterface
      *
      * @deprecated This constant will be replaced with FilterCondition::class in the v5
      */
-    public const CONDITION_OR = 1;
+    public const int CONDITION_OR = 1;
 
     /**
      * Constant to add with "and" condition
      *
      * @deprecated This constant will be replaced with FilterCondition::class in the v5
      */
-    public const CONDITION_AND = 2;
+    public const int CONDITION_AND = 2;
 
     private ArrayObject $andFilter;
 
@@ -42,8 +41,8 @@ final class FilterComposite implements FilterInterface
      */
     public function __construct(array $orFilters = [], array $andFilters = [])
     {
-        array_walk($orFilters, Closure::fromCallable([$this, 'validateFilter']));
-        array_walk($andFilters, Closure::fromCallable([$this, 'validateFilter']));
+        array_walk($orFilters, $this->validateFilter(...));
+        array_walk($andFilters, $this->validateFilter(...));
 
         $this->orFilter  = new ArrayObject($orFilters);
         $this->andFilter = new ArrayObject($andFilters);

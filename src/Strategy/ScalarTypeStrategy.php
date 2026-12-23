@@ -11,10 +11,10 @@ use function sprintf;
 
 final class ScalarTypeStrategy implements StrategyInterface
 {
-    private const TYPE_INT     = 'int';
-    private const TYPE_FLOAT   = 'float';
-    private const TYPE_STRING  = 'string';
-    private const TYPE_BOOLEAN = 'bool';
+    private const string TYPE_INT     = 'int';
+    private const string TYPE_FLOAT   = 'float';
+    private const string TYPE_STRING  = 'string';
+    private const string TYPE_BOOLEAN = 'bool';
 
     public static function createToInt(): self
     {
@@ -36,7 +36,7 @@ final class ScalarTypeStrategy implements StrategyInterface
         return new self(self::TYPE_BOOLEAN);
     }
 
-    private function __construct(private string $type)
+    private function __construct(private readonly string $type)
     {
     }
 

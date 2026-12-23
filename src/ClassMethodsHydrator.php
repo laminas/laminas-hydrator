@@ -14,7 +14,7 @@ use function is_callable;
 use function lcfirst;
 use function method_exists;
 use function property_exists;
-use function spl_object_hash;
+use function spl_object_id;
 use function sprintf;
 use function str_contains;
 use function str_starts_with;
@@ -136,7 +136,8 @@ class ClassMethodsHydrator extends AbstractHydrator implements HydratorOptionsIn
         $isAnonymous = str_contains($objectClass, '@anonymous');
 
         if ($isAnonymous) {
-            $objectClass = spl_object_hash($object);
+            // PHP reuses the IDs of destroyed objects, so the ID alone does not identify the class
+            $objectClass .= '#' . spl_object_id($object);
         }
 
         // reset the hydrator's hydrator's cache for this object, as the filter may be per-instance

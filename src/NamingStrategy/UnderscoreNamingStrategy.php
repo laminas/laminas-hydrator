@@ -34,18 +34,14 @@ class UnderscoreNamingStrategy implements NamingStrategyInterface
 
     private function getUnderscoreToCamelCaseFilter(): UnderscoreToCamelCaseFilter
     {
-        if (! static::$underscoreToCamelCaseFilter) {
-            static::$underscoreToCamelCaseFilter = new UnderscoreToCamelCaseFilter();
-        }
+        static::$underscoreToCamelCaseFilter ??= new UnderscoreToCamelCaseFilter();
 
         return static::$underscoreToCamelCaseFilter;
     }
 
     private function getCamelCaseToUnderscoreFilter(): CamelCaseToUnderscoreFilter
     {
-        if (! static::$camelCaseToUnderscoreFilter) {
-            static::$camelCaseToUnderscoreFilter = new CamelCaseToUnderscoreFilter();
-        }
+        static::$camelCaseToUnderscoreFilter ??= new CamelCaseToUnderscoreFilter();
 
         return static::$camelCaseToUnderscoreFilter;
     }
