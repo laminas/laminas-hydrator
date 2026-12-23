@@ -14,6 +14,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use TypeError;
 
+use function spl_object_id;
+
 #[CoversClass(ClassMethodsHydrator::class)]
 final class ClassMethodsHydratorTest extends TestCase
 {
@@ -147,5 +149,31 @@ final class ClassMethodsHydratorTest extends TestCase
         $this->assertSame(['foo' => 'foo'], $this->hydrator->extract($first));
         $this->assertSame(['bar' => 'bar'], $this->hydrator->extract($second));
         $this->assertSame(['foo' => 'foo'], $this->hydrator->extract($first));
+    }
+
+    /**
+     * Verifies that an anonymous object does not get the cache entry of a destroyed object with the same ID
+     */
+    public function testCanExtractFromAnonymousObjectWithReusedObjectId(): void
+    {
+        $first   = new class {
+            public function getFoo(): string
+            {
+                return 'foo';
+            }
+        };
+        $firstId = spl_object_id($first);
+        $this->assertSame(['foo' => 'foo'], $this->hydrator->extract($first));
+
+        unset($first);
+        $second = new class {
+            public function getBar(): string
+            {
+                return 'bar';
+            }
+        };
+
+        $this->assertSame($firstId, spl_object_id($second), 'This test requires PHP to reuse the object ID');
+        $this->assertSame(['bar' => 'bar'], $this->hydrator->extract($second));
     }
 }
