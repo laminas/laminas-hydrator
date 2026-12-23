@@ -25,7 +25,7 @@ use function gettype;
 use function is_object;
 use function mt_getrandmax;
 use function mt_rand;
-use function spl_object_hash;
+use function spl_object_id;
 use function sprintf;
 
 #[CoversClass(CollectionStrategy::class)]
@@ -157,11 +157,11 @@ final class CollectionStrategyTest extends TestCase
         ];
 
         /**
-          *  $extraction =  * @return string[]
-          *  $extraction =  * @psalm-return array{value: string}
+          *  $extraction =  * @return int[]
+          *  $extraction =  * @psalm-return array{value: int}
           */
         $extraction = static fn(TestAsset\User $value): array => [
-            'value' => spl_object_hash($value),
+            'value' => spl_object_id($value),
         ];
 
         $hydrator = $this->createHydratorMock();

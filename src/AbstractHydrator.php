@@ -239,9 +239,7 @@ abstract class AbstractHydrator implements
      */
     public function getNamingStrategy(): NamingStrategy\NamingStrategyInterface
     {
-        if (null === $this->namingStrategy) {
-            $this->namingStrategy = new NamingStrategy\IdentityNamingStrategy();
-        }
+        $this->namingStrategy ??= new NamingStrategy\IdentityNamingStrategy();
         return $this->namingStrategy;
     }
 
@@ -272,9 +270,7 @@ abstract class AbstractHydrator implements
      */
     protected function getCompositeFilter(): Filter\FilterComposite
     {
-        if (! $this->filterComposite) {
-            $this->filterComposite = new Filter\FilterComposite();
-        }
+        $this->filterComposite ??= new Filter\FilterComposite();
 
         return $this->filterComposite;
     }

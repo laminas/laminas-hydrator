@@ -125,4 +125,27 @@ final class ClassMethodsHydratorTest extends TestCase
         };
         $this->assertSame(['foo' => 'bar'], $this->hydrator->extract($anonymous));
     }
+
+    /**
+     * Verifies that the extraction cache keeps different anonymous objects apart
+     */
+    public function testCanExtractFromDifferentAnonymousObjects(): void
+    {
+        $first  = new class {
+            public function getFoo(): string
+            {
+                return 'foo';
+            }
+        };
+        $second = new class {
+            public function getBar(): string
+            {
+                return 'bar';
+            }
+        };
+
+        $this->assertSame(['foo' => 'foo'], $this->hydrator->extract($first));
+        $this->assertSame(['bar' => 'bar'], $this->hydrator->extract($second));
+        $this->assertSame(['foo' => 'foo'], $this->hydrator->extract($first));
+    }
 }
